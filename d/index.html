@@ -24,10 +24,10 @@ small{display:block;margin-top:16px;opacity:.6}
 <small id="note">Si le jeu ne s'ouvre pas, installe-le puis touche à nouveau le lien.</small>
 </div>
 <script>
-(function(){var q=location.search.slice(1),p={};q.split('&').forEach(function(kv){var a=kv.split('=');if(a[0])p[a[0]]=decodeURIComponent((a[1]||'').replace(/\+/g,' '));});
+(function(){var q=location.search.slice(1),p={};q.split('&').forEach(function(kv){var a=kv.split('=');if(a[0])try{p[a[0]]=decodeURIComponent((a[1]||'').replace(/\+/g,' '));}catch(e){p[a[0]]='';}});
 var en=(p.l==='en')||(!p.l&&!/^fr/i.test(navigator.language||''));
 function t(fr,e){return en?e:fr;}
-var n=(p.n||'').slice(0,16),e=(p.e||'').slice(0,60),s=parseFloat(p.t)||0;
+var n=(p.n||'').replace(/[^0-9A-Za-zÀ-ÿ _.-]/g,'').slice(0,16),e=(p.e||'').slice(0,60),s=parseFloat(p.t)||0;
 document.documentElement.lang=en?'en':'fr';
 document.getElementById('who').textContent='⚔️ '+(n?n+t(' te défie !',' challenges you!'):t('Un ami te défie !','A friend challenges you!'));
 document.getElementById('what').textContent=e?t('Un objet du futur se cache ici : « '+e+' ». Trouve-le plus vite !','An object from the future is hiding here: “'+e+'”. Find it faster!'):t('Un objet du futur se cache dans une scène historique.','An object from the future is hiding in a historical scene.');
