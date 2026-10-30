@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Défi Intrus</title>
+<meta property="og:title" content="⚔️ Un défi Intrus t'attend !">
+<meta property="og:description" content="Un objet du futur se cache dans une scène historique. Trouve-le plus vite que ton ami.">
+<style>
+:root{--bg:#f6ecd8;--ink:#3b2412;--gold:#f2b632;--gold2:#d98a1a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#fff6df,var(--bg));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{max-width:420px;width:100%;text-align:center;background:#fffaf0;border-radius:28px;padding:28px 22px;box-shadow:0 12px 40px rgba(90,50,0,.18)}
+h1{font-size:44px;margin:0;letter-spacing:.02em;color:var(--gold2)}p{line-height:1.5;font-size:17px}
+.big{font-size:20px;font-weight:800}.t{font-size:40px;font-weight:900;color:var(--gold2)}
+a.btn{display:block;margin:14px 0 0;padding:16px;border-radius:18px;font-weight:900;font-size:18px;text-decoration:none}
+a.go{background:linear-gradient(var(--gold),var(--gold2));color:#3a2400;box-shadow:0 5px 0 #a86a0c}
+a.store{background:#3b2412;color:#fff}
+small{display:block;margin-top:16px;opacity:.6}
+</style></head><body>
+<div class="card">
+<h1>INTRUS</h1>
+<p class="big" id="who">⚔️ Un ami te défie !</p>
+<p id="what">Un objet du futur se cache dans une scène historique.</p>
+<p class="t" id="time"></p>
+<a class="btn go" id="go" href="#">Relever le défi</a>
+<a class="btn store" id="store" href="https://apps.apple.com/app/id6819344105">Télécharger Intrus (gratuit)</a>
+<small id="note">Si le jeu ne s'ouvre pas, installe-le puis touche à nouveau le lien.</small>
+</div>
+<script>
+(function(){var q=location.search.slice(1),p={};q.split('&').forEach(function(kv){var a=kv.split('=');if(a[0])p[a[0]]=decodeURIComponent((a[1]||'').replace(/\+/g,' '));});
+var en=(p.l==='en')||(!p.l&&!/^fr/i.test(navigator.language||''));
+function t(fr,e){return en?e:fr;}
+var n=(p.n||'').slice(0,16),e=(p.e||'').slice(0,60),s=parseFloat(p.t)||0;
+document.documentElement.lang=en?'en':'fr';
+document.getElementById('who').textContent='⚔️ '+(n?n+t(' te défie !',' challenges you!'):t('Un ami te défie !','A friend challenges you!'));
+document.getElementById('what').textContent=e?t('Un objet du futur se cache ici : « '+e+' ». Trouve-le plus vite !','An object from the future is hiding here: “'+e+'”. Find it faster!'):t('Un objet du futur se cache dans une scène historique.','An object from the future is hiding in a historical scene.');
+if(s>0)document.getElementById('time').textContent=t('À battre : ','To beat: ')+s.toFixed(1).replace('.',en?'.':',')+' s';
+document.getElementById('go').textContent=t('Relever le défi','Take the challenge');
+document.getElementById('store').textContent=t('Télécharger Intrus (gratuit)','Get Intrus (free)');
+document.getElementById('note').textContent=t("Si le jeu ne s'ouvre pas, installe-le puis touche à nouveau le lien.","If the game doesn't open, install it and tap the link again.");
+var deep='intrus://defi?'+q;document.getElementById('go').href=deep;
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&p.s)setTimeout(function(){location.href=deep;},400);})();
+</script>
+</body></html>
