@@ -1,12 +1,85 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Intrus – Trouve l'objet du futur</title>
-<style>body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:640px;margin:0 auto;padding:40px 20px;line-height:1.6;color:#3b2412;background:#f6ecd8;text-align:center}h1{font-size:44px;color:#d98a1a;margin:0}a{color:#9a5b0e;font-weight:700}</style></head>
-<body>
-<h1>INTRUS</h1>
-<p><b>Trouve l'objet qui n'a rien à faire là.</b><br>Un jeu d'observation dans l'Histoire, par VoidWave Studio.</p>
-<p>Bientôt sur l'App Store.</p>
-<h2>Assistance</h2>
-<p>Une question, un bug, une scène impossible ? Écris-nous : <a href="mailto:erwan.leveuzit@gmail.com">erwan.leveuzit@gmail.com</a></p>
-<p><a href="confidentialite.html">Politique de confidentialité</a></p>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Intrus · trouve l'objet qui n'a rien à faire là</title>
+<meta name="description" content="Un smartphone chez Pharaon, des baskets au Moyen Âge… Intrus, le jeu d'objets cachés où le futur se cache dans l'Histoire. Gratuit sur l'App Store.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Intrus">
+<meta property="og:title" content="Intrus · un objet n'a rien à faire ici. Tu le trouves ?">
+<meta property="og:description" content="280 scènes historiques, un objet du futur caché dans chacune. Gratuit sur l'App Store.">
+<meta property="og:image" content="https://erwanleveuzit.github.io/intrus-site/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://erwanleveuzit.github.io/intrus-site/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://erwanleveuzit.github.io/intrus-site/og.jpg">
+<meta name="apple-itunes-app" content="app-id=6819344105">
+<meta name="theme-color" content="#f6ecd8">
+<link rel="icon" href="mascot.webp" type="image/webp">
+<style>
+@font-face{font-family:"Lilita One";src:url("fonts/LilitaOne.woff") format("woff");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:200 1000;src:url("fonts/Nunito.woff") format("woff");font-display:swap}
+:root{--cream:#f6ecd8;--paper:#fffaf0;--ink:#3b2412;--gold:#f2b632;--gold2:#d98a1a;--deep:#a86a0c;--display:"Lilita One","Arial Rounded MT Bold","Arial Black",sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--cream)}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);background:radial-gradient(120% 60% at 50% 0%,#fff6df,var(--cream) 60%,#ecd9b0) fixed;text-align:center;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 16px 40px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,16vw,96px);line-height:1;margin:10px 0 0;letter-spacing:.03em;background:linear-gradient(#ffd76a 20%,#d98a1a 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #7a4a06)}
+.lead{font-family:var(--display);font-size:clamp(24px,6.4vw,32px);line-height:1.15;margin:14px auto 6px;max-width:520px}
+.lead u{text-decoration:none;color:var(--gold2)}
+.sub{font-weight:800;font-size:17px;margin:0 auto;max-width:520px;opacity:.85}
+.masc{width:120px;height:auto;display:block;margin:0 auto -8px}
+.cta{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px 0 8px}
+.btn{display:block;width:100%;max-width:380px;padding:16px 14px 14px;border-radius:20px;text-decoration:none;font-family:var(--display);font-size:24px;line-height:1.1}
+.btn small{display:block;font-family:var(--body);font-weight:800;font-size:13px;opacity:.78;margin-top:4px}
+.gold{background:linear-gradient(#ffd768,var(--gold) 45%,var(--gold2));color:#3a2400;box-shadow:0 6px 0 var(--deep)}
+.soft{background:var(--paper);color:var(--ink);box-shadow:0 5px 0 #e4c98a;border:3px solid #f0d9a2;font-size:20px}
+.btn:active{transform:translateY(3px)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 8px}
+.shots figure{margin:0;border-radius:18px;overflow:hidden;border:5px solid var(--gold);box-shadow:0 4px 0 var(--deep);background:#2b1a05;aspect-ratio:2/3}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shots figcaption{display:none}
+.cap{font-weight:800;font-size:14px;opacity:.7;margin:6px 0 0}
+section{background:var(--paper);border-radius:22px;padding:18px 18px 16px;margin:26px auto 0;max-width:560px;box-shadow:0 0 0 2px #f0d9a2 inset}
+h2{font-family:var(--display);font-weight:400;color:#b3700d;font-size:24px;margin:0 0 6px}
+section p{margin:6px 0;font-weight:700}
+a{color:#9a5b0e;font-weight:900}
+footer{margin-top:26px;font-weight:800;font-size:13px;opacity:.6}
+.lang{position:absolute;top:max(12px,env(safe-area-inset-top));right:14px;font-weight:900;font-size:14px}
+</style></head><body>
+<a class="lang" id="lang" href="?l=en">English</a>
+<main>
+  <img class="masc" src="mascot.webp" alt="Loupio" width="120" height="134">
+  <h1>INTRUS</h1>
+  <p class="lead" id="lead">Un objet n'a <u>rien à faire</u> ici. Tu le trouves ?</p>
+  <p class="sub" id="sub">Un smartphone chez Pharaon, des baskets au Moyen Âge… 280 scènes historiques, un objet du futur caché dans chacune, et une anecdote vraie à chaque trouvaille.</p>
+  <div class="cta">
+    <a class="btn gold" id="store" href="https://apps.apple.com/app/id6819344105">Télécharger sur l'App Store<small>Gratuit · iPhone et iPad</small></a>
+    <a class="btn soft" id="daily" href="d/">🔥 Jouer au Défi du jour<small>Dans le navigateur, sans rien installer</small></a>
+  </div>
+  <div class="shots">
+    <figure><img src="d/img/egypte.webp" alt="Égypte antique" loading="lazy" width="800" height="1200"></figure>
+    <figure><img src="d/img/moyenage.webp" alt="Moyen Âge" loading="lazy" width="800" height="1200"></figure>
+    <figure><img src="d/img/rome.webp" alt="Rome antique" loading="lazy" width="800" height="1200"></figure>
+  </div>
+  <p class="cap" id="cap">Égypte antique · Moyen Âge · Rome antique : où est l'intrus ?</p>
+  <section>
+    <h2 id="h2">Assistance</h2>
+    <p id="help">Une question, un bug, une scène impossible ? Écris-nous : <a href="mailto:erwan.leveuzit@gmail.com">erwan.leveuzit@gmail.com</a></p>
+    <p><a href="confidentialite.html" id="priv">Politique de confidentialité</a></p>
+  </section>
+  <footer>Intrus · VoidWave Studio</footer>
+</main>
+<script>
+(function(){var m=/[?&]l=(fr|en)/.exec(location.search),en=m?m[1]==='en':!/^fr/i.test(navigator.language||'');if(!en)return;
+  document.documentElement.lang='en';document.title='Intrus · spot the object that doesn\'t belong';
+  function s(id,h){var e=document.getElementById(id);if(e)e.innerHTML=h;}
+  s('lead','One object <u>doesn\'t belong</u> here. Can you spot it?');
+  s('sub','A smartphone in Pharaoh\'s court, sneakers in the Middle Ages… 280 historical scenes, one object from the future hidden in each, and a true fun fact with every find.');
+  s('store','Download on the App Store<small>Free · iPhone and iPad</small>');
+  s('daily','🔥 Play the Daily Challenge<small>In your browser, nothing to install</small>');
+  document.getElementById('daily').href='d/?l=en';
+  s('cap','Ancient Egypt · Middle Ages · Ancient Rome: where is the intruder?');
+  s('h2','Support');s('help','A question, a bug, an impossible scene? Write to us: <a href="mailto:erwan.leveuzit@gmail.com">erwan.leveuzit@gmail.com</a>');
+  s('priv','Privacy policy');var l=document.getElementById('lang');l.textContent='Français';l.href='?l=fr';})();
+</script>
 </body></html>

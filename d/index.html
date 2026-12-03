@@ -1,41 +1,189 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Défi Intrus</title>
-<meta property="og:title" content="⚔️ Un défi Intrus t'attend !">
-<meta property="og:description" content="Un objet du futur se cache dans une scène historique. Trouve-le plus vite que ton ami.">
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Défi Intrus · trouve l'objet qui n'a rien à faire là</title>
+<meta name="description" content="Un objet du futur se cache dans une scène historique. Joue tout de suite dans ton navigateur, sans rien installer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Intrus">
+<meta property="og:title" content="⚔️ Un défi Intrus t'attend : trouve l'intrus plus vite que moi">
+<meta property="og:description" content="Un objet n'a rien à faire dans cette scène. Tu le trouves ? Gratuit, rien à installer.">
+<meta property="og:image" content="https://erwanleveuzit.github.io/intrus-site/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://erwanleveuzit.github.io/intrus-site/d/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://erwanleveuzit.github.io/intrus-site/og.jpg">
+<meta name="apple-itunes-app" content="app-id=6819344105">
+<meta name="theme-color" content="#f6ecd8">
+<link rel="icon" href="../mascot.webp" type="image/webp">
 <style>
-:root{--bg:#f6ecd8;--ink:#3b2412;--gold:#f2b632;--gold2:#d98a1a}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#fff6df,var(--bg));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
-.card{max-width:420px;width:100%;text-align:center;background:#fffaf0;border-radius:28px;padding:28px 22px;box-shadow:0 12px 40px rgba(90,50,0,.18)}
-h1{font-size:44px;margin:0;letter-spacing:.02em;color:var(--gold2)}p{line-height:1.5;font-size:17px}
-.big{font-size:20px;font-weight:800}.t{font-size:40px;font-weight:900;color:var(--gold2)}
-a.btn{display:block;margin:14px 0 0;padding:16px;border-radius:18px;font-weight:900;font-size:18px;text-decoration:none}
-a.go{background:linear-gradient(var(--gold),var(--gold2));color:#3a2400;box-shadow:0 5px 0 #a86a0c}
-a.store{background:#3b2412;color:#fff}
-small{display:block;margin-top:16px;opacity:.6}
+@font-face{font-family:"Lilita One";src:url("../fonts/LilitaOne.woff") format("woff");font-display:swap}
+@font-face{font-family:"Nunito";font-weight:200 1000;src:url("../fonts/Nunito.woff") format("woff");font-display:swap}
+:root{--cream:#f6ecd8;--paper:#fffaf0;--ink:#3b2412;--gold:#f2b632;--gold2:#d98a1a;--deep:#a86a0c;--display:"Lilita One","Arial Rounded MT Bold","Arial Black",sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--cream);color:var(--ink);font-family:var(--body);overflow:hidden;overscroll-behavior:none}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));text-align:center;overflow-y:auto;
+  background:radial-gradient(120% 70% at 50% 0%,#fff6df,var(--cream) 60%,#ecd9b0)}
+.scr.on{display:flex}
+.in{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;margin:auto 0}
+h1{font-family:var(--display);font-weight:400;font-size:54px;margin:0;letter-spacing:.03em;background:linear-gradient(#ffd76a 20%,#d98a1a 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a4a06)}
+.pill{display:inline-block;background:var(--ink);color:#ffd76a;font-weight:900;border-radius:999px;padding:6px 16px;font-size:15px;margin:8px 0 12px;max-width:100%}
+.big{font-family:var(--display);font-size:26px;line-height:1.15;margin:0 0 4px}
+.big u{text-decoration:none;color:var(--gold2)}
+p{font-weight:800;font-size:16px;line-height:1.4;margin:6px 0}
+.thumb{width:min(58vw,240px);aspect-ratio:1;border-radius:22px;border:8px solid var(--gold);box-shadow:0 6px 0 var(--deep),0 16px 30px rgba(90,50,0,.3);background:#2b1a05;margin:8px 0 16px;position:relative;overflow:hidden;flex:none}
+.thumb i{position:absolute;inset:-14%;background:center/cover;filter:blur(14px) saturate(1.1)}
+.thumb b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:400;font-size:110px;color:#ffd76a;text-shadow:0 4px 0 rgba(43,26,5,.6)}
+button,a.btn{display:block;width:100%;max-width:360px;border:0;font-family:var(--display);font-weight:400;font-size:23px;padding:15px 10px 13px;border-radius:20px;margin:10px auto 0;text-decoration:none;cursor:pointer;line-height:1.15}
+.gold{background:linear-gradient(#ffd768,var(--gold) 45%,var(--gold2));color:#3a2400;box-shadow:0 6px 0 var(--deep)}
+.soft{background:var(--paper);color:var(--ink);box-shadow:0 5px 0 #e4c98a;border:3px solid #f0d9a2;font-size:19px}
+button:active,a.btn:active{transform:translateY(3px)}
+.gold small,.soft small{display:block;font-family:var(--body);font-weight:800;font-size:12.5px;opacity:.75;margin-top:3px}
+.lnk{background:none;border:0;box-shadow:none;color:#8a5a12;font-family:var(--body);font-weight:900;font-size:15px;padding:10px;margin-top:6px;text-decoration:underline;text-underline-offset:3px}
+.note{display:block;opacity:.65;font-weight:800;margin-top:10px;font-size:13px}
+.app{display:none;font-weight:900;font-size:13px;color:#8a5a12;margin-top:8px}
+.ios .app{display:block}
+/* jeu */
+#play{padding:0;background:#2b1a05;justify-content:flex-start;overflow:hidden}
+#vp{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;cursor:crosshair}
+#vp.drag{cursor:grabbing}
+#stage{position:relative}
+#pic{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
+#stage.mir #pic{transform:scaleX(-1)}
+#hud{position:absolute;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:5}
+#hud span{background:rgba(43,26,5,.85);color:#ffd76a;border:2px solid var(--gold);border-radius:999px;padding:6px 14px;font-family:var(--display);font-size:19px;min-width:84px}
+#ask{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 50px);left:50%;transform:translateX(-50%);background:var(--paper);border-radius:16px;padding:8px 14px;font-weight:900;font-size:14px;max-width:calc(100% - 32px);z-index:5;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ffd76a;font-family:var(--display);font-size:22px;z-index:4}
+.miss{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:4px solid #e5484d;color:#e5484d;font:900 26px/36px var(--body);text-align:center;animation:ms .7s forwards;pointer-events:none}
+@keyframes ms{to{opacity:0;transform:scale(1.5)}}
+.ring{position:absolute;border:5px solid var(--gold);border-radius:50%;box-shadow:0 0 0 3px rgba(43,26,5,.5),0 0 30px #ffd76a;animation:rg .5s;pointer-events:none}
+@keyframes rg{from{transform:scale(2.4);opacity:0}}
+/* resultat */
+.vs{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#fff3cf,#ffe39a);border:3px solid var(--gold);border-radius:20px;padding:10px 14px;width:100%;max-width:360px;margin:8px 0}
+.vs div{flex:1;min-width:0}.vs small{display:block;font-weight:900;font-size:12px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vs b{font-family:var(--display);font-weight:400;font-size:30px;display:block}
+.vs .w b{color:#2f8a3e}
+.vs em{font-style:normal;background:var(--gold2);color:#fff;border-radius:50%;width:38px;height:38px;line-height:40px;font-family:var(--display);flex:none}
+.fact{background:var(--paper);border-radius:16px;padding:10px 14px;font-size:14.5px;max-width:360px;width:100%;text-align:left;box-shadow:0 0 0 2px #f2b632 inset}
+.fact b{display:block;font-family:var(--display);font-weight:400;color:#b3700d;font-size:18px;margin-bottom:2px}
+.masc{width:84px;height:auto;margin-bottom:-4px}
+.obj{font-weight:900;color:#8a5a12;font-size:15px;margin:0 0 4px}
+@media (min-width:700px){.big{font-size:30px}.thumb{width:260px}}
 </style></head><body>
-<div class="card">
-<h1>INTRUS</h1>
-<p class="big" id="who">⚔️ Un ami te défie !</p>
-<p id="what">Un objet du futur se cache dans une scène historique.</p>
-<p class="t" id="time"></p>
-<a class="btn go" id="go" href="#">Relever le défi</a>
-<a class="btn store" id="store" href="https://apps.apple.com/app/id6819344105">Télécharger Intrus (gratuit)</a>
-<small id="note">Si le jeu ne s'ouvre pas, installe-le puis touche à nouveau le lien.</small>
+<div class="scr on" id="intro"><div class="in">
+  <h1>INTRUS</h1><div class="pill" id="iPill">…</div>
+  <div class="thumb" id="iThumb"><i id="iBlur"></i><b>?</b></div>
+  <div class="big" id="iBig"></div><p id="iTxt"></p>
+  <button class="gold" id="iGo" type="button"></button>
+  <span class="note" id="iNote"></span>
+  <a class="app" id="iApp" href="#"></a>
+</div></div>
+<div class="scr" id="play">
+  <div id="vp"><div id="stage"><img id="pic" alt="" draggable="false"></div></div>
+  <div id="load"></div>
+  <div id="hud"><span id="hT">0,0 s</span><span id="hV"></span></div><div id="ask"></div>
 </div>
+<div class="scr" id="res"><div class="in">
+  <img class="masc" src="../mascot.webp" alt="Loupio" width="84" height="94"><div class="big" id="rTitle"></div>
+  <p class="obj" id="rObj"></p>
+  <div class="vs" id="rVs"></div><p class="fact" id="rFact"></p>
+  <a class="btn gold" id="rStore" href="https://apps.apple.com/app/id6819344105"></a>
+  <button class="soft" id="rShare" type="button"></button>
+  <button class="lnk" id="rMore" type="button"></button>
+  <a class="app" id="rApp" href="#"></a>
+  <span class="note" id="rNote"></span>
+</div></div>
 <script>
-(function(){var q=location.search.slice(1),p={};q.split('&').forEach(function(kv){var a=kv.split('=');if(a[0])try{p[a[0]]=decodeURIComponent((a[1]||'').replace(/\+/g,' '));}catch(e){p[a[0]]='';}});
-var en=(p.l==='en')||(!p.l&&!/^fr/i.test(navigator.language||''));
-function t(fr,e){return en?e:fr;}
-var n=(p.n||'').replace(/[^0-9A-Za-zÀ-ÿ _.-]/g,'').slice(0,16),e=(p.e||'').slice(0,60),s=parseFloat(p.t)||0;
-document.documentElement.lang=en?'en':'fr';
-document.getElementById('who').textContent='⚔️ '+(n?n+t(' te défie !',' challenges you!'):t('Un ami te défie !','A friend challenges you!'));
-document.getElementById('what').textContent=e?t('Un objet du futur se cache ici : « '+e+' ». Trouve-le plus vite !','An object from the future is hiding here: “'+e+'”. Find it faster!'):t('Un objet du futur se cache dans une scène historique.','An object from the future is hiding in a historical scene.');
-if(s>0)document.getElementById('time').textContent=t('À battre : ','To beat: ')+s.toFixed(1).replace('.',en?'.':',')+' s';
-document.getElementById('go').textContent=t('Relever le défi','Take the challenge');
-document.getElementById('store').textContent=t('Télécharger Intrus (gratuit)','Get Intrus (free)');
-document.getElementById('note').textContent=t("Si le jeu ne s'ouvre pas, installe-le puis touche à nouveau le lien.","If the game doesn't open, install it and tap the link again.");
-var deep='intrus://defi?'+q;document.getElementById('go').href=deep;
-if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&p.s)setTimeout(function(){location.href=deep;},400);})();
-</script>
-</body></html>
+/* Défi Intrus jouable dans le navigateur. ES5, sans dépendance, sans serveur.
+   Lien : /d/?s=<scène>&t=<temps à battre>&n=<pseudo>&l=fr|en[&d=<n° du Défi du jour>]
+   Sans paramètre : la scène du Défi du jour de l'appli (même calcul que dailyId(today()) dans index.html). */
+(function(){
+var q={},a=location.search.slice(1).split('&'),i;for(i=0;i<a.length;i++){var kv=a[i].split('=');if(kv[0])try{q[kv[0]]=decodeURIComponent((kv[1]||'').replace(/\+/g,' '));}catch(e){}}
+var EN=q.l==='en'||(q.l!=='fr'&&!/^fr/i.test(navigator.language||'')),L=EN?1:0;
+function T(f,e){return EN?e:f;}function $(x){return document.getElementById(x);}
+function show(x){var s=document.querySelectorAll('.scr');for(var k=0;k<s.length;k++)s[k].className='scr'+(s[k].id===x?' on':'');}
+function fmt(t){return t.toFixed(1).replace('.',EN?'.':',')+' s';}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+document.documentElement.lang=EN?'en':'fr';
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.className='ios';
+var STORE='https://apps.apple.com/app/id6819344105',PEN=3,MAXMORE=2;
+var DATA=null,SC=null,ID=null,DAY=0,MIR=false,DUEL=false,played=0,seen={};
+var them=parseFloat(q.t);if(!isFinite(them)||them<0.8||them>600)them=0;
+var who=String(q.n||'').replace(/[^0-9A-Za-zÀ-ÿ _.-]/g,'').trim().slice(0,16);
+var qd=parseInt(q.d,10);if(!(qd>0&&qd<100000))qd=0;
+/* même formule que today() et dailyId() du jeu */
+function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);}
+function dailyId(t){var P=DATA.pool;return P.length?P[((t%P.length)+P.length)%P.length]:null;}
+function dailyNum(t){return Math.max(1,t-DATA.d0);}
+function has(id){return !!(id&&/^[a-z0-9_]{1,32}$/.test(id)&&Object.prototype.hasOwnProperty.call(DATA.sc,id));}
+var x=new XMLHttpRequest();x.open('GET','scenes.json?v=1');
+x.onload=function(){try{DATA=JSON.parse(x.responseText);}catch(e){DATA=null;}boot();};x.onerror=function(){boot();};x.send();
+function boot(){if(!DATA||!DATA.sc||!DATA.pool){$('iBig').textContent=T('Oups, le défi n\'a pas pu se charger.','Oops, the challenge could not load.');$('iGo').textContent=T('Réessayer','Try again');$('iGo').onclick=function(){location.reload();};return;}
+  var t=today();
+  if(has(q.s)){ID=q.s;DUEL=true;if(qd){DAY=qd;MIR=true;}}
+  else{ID=dailyId(t);DAY=dailyNum(t);MIR=true;DUEL=false;}
+  intro();}
+function pickMore(){/* jamais une scène des prochains Défis du jour */
+  var t=today(),skip={},k,c=[];for(k=0;k<=45;k++)skip[dailyId(t+k)]=1;
+  for(k in DATA.sc)if(Object.prototype.hasOwnProperty.call(DATA.sc,k)&&!skip[k]&&!seen[k])c.push(k);
+  return c.length?c[Math.floor(Math.random()*c.length)]:dailyId(t);}
+function appLink(used){return 'intrus://defi?s='+encodeURIComponent(ID)+(used?'&t='+used.toFixed(1):(DUEL&&them?'&t='+them.toFixed(1):''))+(who&&!used?'&n='+encodeURIComponent(who):'');}
+function intro(){SC=DATA.sc[ID];seen[ID]=1;var duel=DUEL&&!played;
+  $('iPill').textContent=DAY&&!played?(T('🔥 Défi du jour n°','🔥 Daily Challenge #')+DAY):((duel?'⚔️ ':'🔍 ')+SC.e[L]+' · '+SC.y[L]);
+  $('iBlur').style.backgroundImage='url(img/'+ID+'.webp)';
+  if(duel){$('iBig').textContent=(who||T('Un ami','A friend'))+T(' te défie !',' challenges you!');
+    $('iTxt').textContent=them>0?T('Trouvé en '+fmt(them)+'. Trouve l\'intrus plus vite.','Found in '+fmt(them)+'. Spot the intruder faster.'):T('Trouve l\'objet du futur le plus vite possible.','Spot the object from the future as fast as you can.');}
+  else{$('iBig').innerHTML=T('Un objet n\'a <u>rien à faire</u> ici.','One object <u>doesn\'t belong</u> here.');
+    $('iTxt').textContent=DAY&&!played?T('La même scène pour tout le monde aujourd\'hui. Trouve l\'objet du futur !','Same scene for everyone today. Spot the object from the future!'):T('Trouve l\'objet du futur le plus vite possible.','Spot the object from the future as fast as you can.');}
+  $('iGo').textContent=T('Jouer maintenant','Play now');
+  $('iNote').textContent=T('Gratuit · rien à installer · 20 secondes','Free · nothing to install · 20 seconds');
+  $('iApp').textContent=T('J\'ai déjà l\'appli : ouvrir dans Intrus ›','I have the app: open in Intrus ›');$('iApp').href=appLink(0);
+  var pre=new Image();pre.src='img/'+ID+'.webp';
+  $('iGo').onclick=function(){start(duel);};show('intro');}
+var t0=0,pen=0,miss=0,tick=0,done=0,HIT=null;
+function start(duel){show('play');done=0;pen=0;miss=0;t0=0;var pic=$('pic'),vp=$('vp'),st=$('stage');
+  var h=SC.h;HIT=MIR?[1-h[0]-h[2],h[1],h[2],h[3]]:h;st.className=MIR?'mir':'';
+  $('hT').textContent=fmt(0);$('hV').textContent=duel&&them>0?'⚔️ '+fmt(them):'';$('hV').style.display=duel&&them>0?'':'none';
+  $('ask').textContent=T('Touche l\'objet qui n\'a rien à faire là','Tap the object that doesn\'t belong');
+  $('load').textContent=T('Chargement…','Loading…');$('load').style.display='';
+  var old=st.querySelectorAll('.ring,.miss');for(var k=0;k<old.length;k++)st.removeChild(old[k]);
+  function fit(){/* la scène est plus grande que l'écran : on remplit la hauteur et on la parcourt au doigt */
+    var r=(pic.naturalWidth||2)/(pic.naturalHeight||3),w=Math.round(vp.clientHeight*r*1.25);
+    st.style.width=w+'px';st.style.margin=w<vp.clientWidth?'0 auto':'0';}
+  pic.onload=function(){fit();vp.scrollLeft=Math.max(0,(st.offsetWidth-vp.clientWidth)/2);vp.scrollTop=Math.max(0,(st.offsetHeight-vp.clientHeight)*.35);
+    $('load').style.display='none';t0=Date.now();clearInterval(tick);tick=setInterval(function(){if(!done)$('hT').textContent=fmt((Date.now()-t0)/1000+pen);},100);};
+  pic.onerror=function(){$('load').textContent=T('Image introuvable','Image not found');};
+  window.onresize=function(){if(pic.naturalWidth)fit();};
+  pic.removeAttribute('src');pic.src='img/'+ID+'.webp';
+  st.onclick=function(ev){if(done||!t0||dragged)return;var b=pic.getBoundingClientRect(),fx=(ev.clientX-b.left)/b.width,fy=(ev.clientY-b.top)/b.height,p=SC.t||.035,py=p*2/3;
+    if(fx>=HIT[0]-p&&fx<=HIT[0]+HIT[2]+p&&fy>=HIT[1]-py&&fy<=HIT[1]+HIT[3]+py){done=1;clearInterval(tick);var used=Math.round(((Date.now()-t0)/1000+pen)*10)/10;$('hT').textContent=fmt(used);
+      var pw=pic.offsetWidth,ph=pic.offsetHeight,rg=document.createElement('div'),d=Math.max(HIT[2]*pw,HIT[3]*ph)*1.5+26;rg.className='ring';
+      rg.style.cssText='width:'+d+'px;height:'+d+'px;left:'+((HIT[0]+HIT[2]/2)*pw-d/2)+'px;top:'+((HIT[1]+HIT[3]/2)*ph-d/2)+'px';st.appendChild(rg);
+      $('ask').textContent=SC.o[L]+' · '+SC.i[L];setTimeout(function(){result(used,duel);},1500);}
+    else{miss++;pen+=PEN;var m=document.createElement('div');m.className='miss';m.textContent='×';m.style.left=(fx*pic.offsetWidth)+'px';m.style.top=(fy*pic.offsetHeight)+'px';st.appendChild(m);
+      setTimeout(function(){if(m.parentNode)m.parentNode.removeChild(m);},800);$('ask').textContent=T('Raté : +'+PEN+' s','Miss: +'+PEN+' s');}};}
+/* ordinateur : on peut aussi faire glisser la scène à la souris */
+var dragged=false;(function(){var vp=$('vp'),down=null;
+  vp.addEventListener('mousedown',function(e){if(e.button!==0)return;down={x:e.clientX,y:e.clientY,l:vp.scrollLeft,t:vp.scrollTop};dragged=false;e.preventDefault();});
+  window.addEventListener('mousemove',function(e){if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;if(!dragged&&Math.abs(dx)+Math.abs(dy)>6){dragged=true;vp.className='drag';}
+    if(dragged){vp.scrollLeft=down.l-dx;vp.scrollTop=down.t-dy;}});
+  window.addEventListener('mouseup',function(){down=null;vp.className='';setTimeout(function(){dragged=false;},0);});})();
+function result(used,duel){played++;show('res');$('res').scrollTop=0;var hasVs=duel&&them>0,win=hasVs?used<them:null;
+  $('rTitle').innerHTML=win===null?T('Trouvé en <u>'+fmt(used)+'</u> !','Found in <u>'+fmt(used)+'</u>!'):win?T('🏆 Tu as gagné le défi !','🏆 You won the challenge!'):T('Presque ! '+esc(who||'Ton ami')+' garde l\'avantage','So close! '+esc(who||'Your friend')+' stays ahead');
+  $('rObj').textContent=SC.o[L]+' · '+SC.i[L];
+  $('rVs').style.display=hasVs?'':'none';
+  $('rVs').innerHTML='<div'+(win?' class="w"':'')+'><small>'+T('TOI','YOU')+'</small><b>'+fmt(used)+'</b></div><em>VS</em><div'+(win===false?' class="w"':'')+'><small>'+esc((who||T('Ton ami','Your friend')).toUpperCase())+'</small><b>'+fmt(them)+'</b></div>';
+  $('rFact').innerHTML='<b>'+T('Le savais-tu ?','Did you know?')+'</b>'+esc(SC.f[L]);
+  $('rStore').innerHTML=T('Jouer aux 280 scènes<small>Gratuit sur l\'App Store · iPhone et iPad</small>','Play all 280 scenes<small>Free on the App Store · iPhone and iPad</small>');
+  $('rShare').textContent=T('⚔️ Défier un ami avec mon temps','⚔️ Challenge a friend with my time');
+  $('rMore').textContent=played>MAXMORE?T('Encore plus de scènes dans l\'appli ›','More scenes in the app ›'):T('Encore une scène ›','One more scene ›');
+  $('rApp').textContent=T('J\'ai déjà l\'appli : ouvrir dans Intrus ›','I have the app: open in Intrus ›');$('rApp').href=appLink(used);
+  $('rNote').textContent='Intrus · VoidWave Studio';
+  $('rShare').onclick=function(){var url=location.origin+location.pathname+'?s='+encodeURIComponent(ID)+'&t='+used.toFixed(1)+(DAY&&played===1?'&d='+DAY:'')+'&l='+(EN?'en':'fr'),g='';for(var k=0;k<Math.min(miss,5);k++)g+='❌';g+='✅';
+    var txt='🔍 INTRUS · '+(DAY&&played===1?T('Défi n°','Challenge #')+DAY:SC.e[L])+'\n'+g+' '+fmt(used)+T('\nTrouve l\'intrus plus vite que moi, sans rien installer 👇\n','\nSpot the intruder faster than me, nothing to install 👇\n')+url;
+    window.__lastShare=txt;var btn=this;
+    function copied(){btn.textContent=T('Lien copié ✓ colle-le à un ami','Link copied ✓ paste it to a friend');}
+    function fallback(){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);copied();}catch(e){window.prompt('',txt);}}
+    try{if(navigator.share){navigator.share({text:txt}).catch(function(){});return;}}catch(e){}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(copied,fallback);return;}}catch(e){}fallback();};
+  $('rMore').onclick=function(){if(played>MAXMORE){location.href=STORE;return;}DUEL=false;MIR=false;DAY=0;ID=pickMore();intro();};}
+})();
+</script></body></html>
