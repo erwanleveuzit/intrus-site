@@ -94,6 +94,7 @@ button:active,a.btn:active{transform:translateY(3px)}
 <script>
 /* Défi Intrus jouable dans le navigateur. ES5, sans dépendance, sans serveur.
    Lien : /d/?s=<scène>&t=<temps à battre>&n=<pseudo>&l=fr|en[&d=<n° du Défi du jour>]
+   &k=3 : scène à 3 intrus (appli 3.0), données scenes3.json et images img3/. Sans &k : un seul intrus (liens des versions 2.x).
    Sans paramètre : la scène du Défi du jour de l'appli (même calcul que dailyId(today()) dans index.html). */
 (function(){
 var q={},a=location.search.slice(1).split('&'),i;for(i=0;i<a.length;i++){var kv=a[i].split('=');if(kv[0])try{q[kv[0]]=decodeURIComponent((kv[1]||'').replace(/\+/g,' '));}catch(e){}}
@@ -108,41 +109,45 @@ var STORE='https://apps.apple.com/app/id6819344105',PEN=3,MAXMORE=2;
 var DATA=null,SC=null,ID=null,DAY=0,MIR=false,DUEL=false,played=0,seen={};
 var them=parseFloat(q.t);if(!isFinite(them)||them<0.8||them>600)them=0;
 var who=String(q.n||'').replace(/[^0-9A-Za-zÀ-ÿ _.-]/g,'').trim().slice(0,16);
+var K3=q.k==='3',IMGD=K3?'img3/':'img/';
 var qd=parseInt(q.d,10);if(!(qd>0&&qd<100000))qd=0;
 /* même formule que today() et dailyId() du jeu */
 function today(){var d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/86400000);}
-function dailyId(t){var P=DATA.pool;return P.length?P[((t%P.length)+P.length)%P.length]:null;}
+function dailyId(t){var P=DATA.pool;return P&&P.length?P[((t%P.length)+P.length)%P.length]:null;}
 function dailyNum(t){return Math.max(1,t-DATA.d0);}
 function has(id){return !!(id&&/^[a-z0-9_]{1,32}$/.test(id)&&Object.prototype.hasOwnProperty.call(DATA.sc,id));}
-var x=new XMLHttpRequest();x.open('GET','scenes.json?v=1');
+var x=new XMLHttpRequest();x.open('GET',K3?'scenes3.json?v=1':'scenes.json?v=1');
 x.onload=function(){try{DATA=JSON.parse(x.responseText);}catch(e){DATA=null;}boot();};x.onerror=function(){boot();};x.send();
-function boot(){if(!DATA||!DATA.sc||!DATA.pool){$('iBig').textContent=T('Oups, le défi n\'a pas pu se charger.','Oops, the challenge could not load.');$('iGo').textContent=T('Réessayer','Try again');$('iGo').onclick=function(){location.reload();};return;}
+function boot(){if(K3&&(!DATA||!DATA.sc||!has(q.s))){location.replace(location.pathname+(EN?'?l=en':'?l=fr'));return;}
+  if(!DATA||!DATA.sc||!(DATA.pool||K3)){$('iBig').textContent=T('Oups, le défi n\'a pas pu se charger.','Oops, the challenge could not load.');$('iGo').textContent=T('Réessayer','Try again');$('iGo').onclick=function(){location.reload();};return;}
   var t=today();
-  if(has(q.s)){ID=q.s;DUEL=true;if(qd){DAY=qd;MIR=true;}}
+  if(has(q.s)){ID=q.s;DUEL=true;if(qd){DAY=qd;MIR=!K3;}}
   else{ID=dailyId(t);DAY=dailyNum(t);MIR=true;DUEL=false;}
   intro();}
-function pickMore(){/* jamais une scène des prochains Défis du jour */
+function pickMore(){if(K3){var a=[],z;for(z in DATA.sc)if(!seen[z])a.push(z);return a[Math.floor(Math.random()*a.length)]||q.s;}
+  /* jamais une scène des prochains Défis du jour */
   var t=today(),skip={},k,c=[];for(k=0;k<=45;k++)skip[dailyId(t+k)]=1;
   for(k in DATA.sc)if(Object.prototype.hasOwnProperty.call(DATA.sc,k)&&!skip[k]&&!seen[k])c.push(k);
   return c.length?c[Math.floor(Math.random()*c.length)]:dailyId(t);}
-function appLink(used){return 'intrus://defi?s='+encodeURIComponent(ID)+(used?'&t='+used.toFixed(1):(DUEL&&them?'&t='+them.toFixed(1):''))+(who&&!used?'&n='+encodeURIComponent(who):'');}
+function appLink(used){return 'intrus://defi?s='+encodeURIComponent(ID)+(K3?'&k=3':'')+(used?'&t='+used.toFixed(1):(DUEL&&them?'&t='+them.toFixed(1):''))+(who&&!used?'&n='+encodeURIComponent(who):'');}
 function intro(){SC=DATA.sc[ID];seen[ID]=1;var duel=DUEL&&!played;
   $('iPill').textContent=DAY&&!played?(T('🔥 Défi du jour n°','🔥 Daily Challenge #')+DAY):((duel?'⚔️ ':'🔍 ')+SC.e[L]+' · '+SC.y[L]);
-  $('iBlur').style.backgroundImage='url(img/'+ID+'.webp)';
+  $('iBlur').style.backgroundImage='url('+IMGD+ID+'.webp)';
   if(duel){$('iBig').textContent=(who||T('Un ami','A friend'))+T(' te défie !',' challenges you!');
-    $('iTxt').textContent=them>0?T('Trouvé en '+fmt(them)+'. Trouve l\'intrus plus vite.','Found in '+fmt(them)+'. Spot the intruder faster.'):T('Trouve l\'objet du futur le plus vite possible.','Spot the object from the future as fast as you can.');}
-  else{$('iBig').innerHTML=T('Un objet n\'a <u>rien à faire</u> ici.','One object <u>doesn\'t belong</u> here.');
-    $('iTxt').textContent=DAY&&!played?T('La même scène pour tout le monde aujourd\'hui. Trouve l\'objet du futur !','Same scene for everyone today. Spot the object from the future!'):T('Trouve l\'objet du futur le plus vite possible.','Spot the object from the future as fast as you can.');}
+    $('iTxt').textContent=K3?(them>0?T('3 intrus trouvés en '+fmt(them)+'. Fais mieux !','3 intruders found in '+fmt(them)+'. Beat that!'):T('Trouve les 3 intrus le plus vite possible.','Spot the 3 intruders as fast as you can.')):(them>0?T('Trouvé en '+fmt(them)+'. Trouve l\'intrus plus vite.','Found in '+fmt(them)+'. Spot the intruder faster.'):T('Trouve l\'objet du futur le plus vite possible.','Spot the object from the future as fast as you can.'));}
+  else{$('iBig').innerHTML=K3?T('3 objets n\'ont <u>rien à faire</u> ici.','3 objects <u>don\'t belong</u> here.'):T('Un objet n\'a <u>rien à faire</u> ici.','One object <u>doesn\'t belong</u> here.');
+    $('iTxt').textContent=DAY&&!played?T('La même scène pour tout le monde aujourd\'hui. Trouve l\'objet du futur !','Same scene for everyone today. Spot the object from the future!'):K3?T('Trouve les 3 intrus le plus vite possible.','Spot the 3 intruders as fast as you can.'):T('Trouve l\'objet du futur le plus vite possible.','Spot the object from the future as fast as you can.');}
   $('iGo').textContent=T('Jouer maintenant','Play now');
   $('iNote').textContent=T('Gratuit · rien à installer · 20 secondes','Free · nothing to install · 20 seconds');
   $('iApp').textContent=T('J\'ai déjà l\'appli : ouvrir dans Intrus ›','I have the app: open in Intrus ›');$('iApp').href=appLink(0);
-  var pre=new Image();pre.src='img/'+ID+'.webp';
+  var pre=new Image();pre.src=IMGD+ID+'.webp';
   $('iGo').onclick=function(){start(duel);};show('intro');}
-var t0=0,pen=0,miss=0,tick=0,done=0,HIT=null;
-function start(duel){show('play');done=0;pen=0;miss=0;t0=0;var pic=$('pic'),vp=$('vp'),st=$('stage');
-  var h=SC.h;HIT=MIR?[1-h[0]-h[2],h[1],h[2],h[3]]:h;st.className=MIR?'mir':'';
+var t0=0,pen=0,miss=0,tick=0,done=0,LEFT=[],TOT=1;
+var FOUND=[];function GOT(x,y){for(var k=0;k<FOUND.length;k++){var h=FOUND[k];if(x>=h[0]-.02&&x<=h[0]+h[2]+.02&&y>=h[1]-.02&&y<=h[1]+h[3]+.02)return true;}return false;}
+function start(duel){FOUND=[];show('play');done=0;pen=0;miss=0;t0=0;var pic=$('pic'),vp=$('vp'),st=$('stage');
+  LEFT=[{h:SC.h,o:SC.o,i:SC.i}].concat(K3?SC.x:[]).map(function(r){var h=r.h;return {h:MIR?[1-h[0]-h[2],h[1],h[2],h[3]]:h,o:r.o,i:r.i};});TOT=LEFT.length;st.className=MIR?'mir':'';
   $('hT').textContent=fmt(0);$('hV').textContent=duel&&them>0?'⚔️ '+fmt(them):'';$('hV').style.display=duel&&them>0?'':'none';
-  $('ask').textContent=T('Touche l\'objet qui n\'a rien à faire là','Tap the object that doesn\'t belong');
+  $('ask').textContent=K3?T('Trouve les 3 intrus · 0/3','Find the 3 intruders · 0/3'):T('Touche l\'objet qui n\'a rien à faire là','Tap the object that doesn\'t belong');
   $('load').textContent=T('Chargement…','Loading…');$('load').style.display='';
   var old=st.querySelectorAll('.ring,.miss');for(var k=0;k<old.length;k++)st.removeChild(old[k]);
   function fit(){/* la scène est plus grande que l'écran : on remplit la hauteur et on la parcourt au doigt */
@@ -152,12 +157,14 @@ function start(duel){show('play');done=0;pen=0;miss=0;t0=0;var pic=$('pic'),vp=$
     $('load').style.display='none';t0=Date.now();clearInterval(tick);tick=setInterval(function(){if(!done)$('hT').textContent=fmt((Date.now()-t0)/1000+pen);},100);};
   pic.onerror=function(){$('load').textContent=T('Image introuvable','Image not found');};
   window.onresize=function(){if(pic.naturalWidth)fit();};
-  pic.removeAttribute('src');pic.src='img/'+ID+'.webp';
+  pic.removeAttribute('src');pic.src=IMGD+ID+'.webp';
   st.onclick=function(ev){if(done||!t0||dragged)return;var b=pic.getBoundingClientRect(),fx=(ev.clientX-b.left)/b.width,fy=(ev.clientY-b.top)/b.height,p=SC.t||.035,py=p*2/3;
-    if(fx>=HIT[0]-p&&fx<=HIT[0]+HIT[2]+p&&fy>=HIT[1]-py&&fy<=HIT[1]+HIT[3]+py){done=1;clearInterval(tick);var used=Math.round(((Date.now()-t0)/1000+pen)*10)/10;$('hT').textContent=fmt(used);
+    var HIT=null,G=null;for(var z=0;z<LEFT.length;z++){var H=LEFT[z].h;if(fx>=H[0]-p&&fx<=H[0]+H[2]+p&&fy>=H[1]-py&&fy<=H[1]+H[3]+py){HIT=H;G=LEFT[z];break;}}
+    if(!HIT&&GOT(fx,fy))return;
+    if(HIT){LEFT.splice(z,1);FOUND.push(HIT);if(!LEFT.length){done=1;clearInterval(tick);}var used=Math.round(((Date.now()-t0)/1000+pen)*10)/10;$('hT').textContent=fmt(used);
       var pw=pic.offsetWidth,ph=pic.offsetHeight,rg=document.createElement('div'),d=Math.max(HIT[2]*pw,HIT[3]*ph)*1.5+26;rg.className='ring';
       rg.style.cssText='width:'+d+'px;height:'+d+'px;left:'+((HIT[0]+HIT[2]/2)*pw-d/2)+'px;top:'+((HIT[1]+HIT[3]/2)*ph-d/2)+'px';st.appendChild(rg);
-      $('ask').textContent=SC.o[L]+' · '+SC.i[L];setTimeout(function(){result(used,duel);},1500);}
+      $('ask').textContent=(TOT>1?(TOT-LEFT.length)+'/'+TOT+' · ':'')+G.o[L]+' · '+G.i[L];if(done)setTimeout(function(){result(used,duel);},1500);}
     else{miss++;pen+=PEN;var m=document.createElement('div');m.className='miss';m.textContent='×';m.style.left=(fx*pic.offsetWidth)+'px';m.style.top=(fy*pic.offsetHeight)+'px';st.appendChild(m);
       setTimeout(function(){if(m.parentNode)m.parentNode.removeChild(m);},800);$('ask').textContent=T('Raté : +'+PEN+' s','Miss: +'+PEN+' s');}};}
 /* ordinateur : on peut aussi faire glisser la scène à la souris */
@@ -166,9 +173,10 @@ var dragged=false;(function(){var vp=$('vp'),down=null;
   window.addEventListener('mousemove',function(e){if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;if(!dragged&&Math.abs(dx)+Math.abs(dy)>6){dragged=true;vp.className='drag';}
     if(dragged){vp.scrollLeft=down.l-dx;vp.scrollTop=down.t-dy;}});
   window.addEventListener('mouseup',function(){down=null;vp.className='';setTimeout(function(){dragged=false;},0);});})();
+function low(t){return t.charAt(0).toLowerCase()+t.slice(1);}
 function result(used,duel){played++;show('res');$('res').scrollTop=0;var hasVs=duel&&them>0,win=hasVs?used<them:null;
-  $('rTitle').innerHTML=win===null?T('Trouvé en <u>'+fmt(used)+'</u> !','Found in <u>'+fmt(used)+'</u>!'):win?T('🏆 Tu as gagné le défi !','🏆 You won the challenge!'):T('Presque ! '+esc(who||'Ton ami')+' garde l\'avantage','So close! '+esc(who||'Your friend')+' stays ahead');
-  $('rObj').textContent=SC.o[L]+' · '+SC.i[L];
+  $('rTitle').innerHTML=win===null?T((K3?'3 intrus en <u>':'Trouvé en <u>')+fmt(used)+'</u> !',(K3?'3 intruders in <u>':'Found in <u>')+fmt(used)+'</u>!'):win?T('🏆 Tu as gagné le défi !','🏆 You won the challenge!'):T('Presque ! '+esc(who||'Ton ami')+' garde l\'avantage','So close! '+esc(who||'Your friend')+' stays ahead');
+  $('rObj').textContent=K3?SC.o[L]+', '+SC.x.map(function(r){return low(r.o[L]);}).join(', '):SC.o[L]+' · '+SC.i[L];
   $('rVs').style.display=hasVs?'':'none';
   $('rVs').innerHTML='<div'+(win?' class="w"':'')+'><small>'+T('TOI','YOU')+'</small><b>'+fmt(used)+'</b></div><em>VS</em><div'+(win===false?' class="w"':'')+'><small>'+esc((who||T('Ton ami','Your friend')).toUpperCase())+'</small><b>'+fmt(them)+'</b></div>';
   $('rFact').innerHTML='<b>'+T('Le savais-tu ?','Did you know?')+'</b>'+esc(SC.f[L]);
@@ -177,8 +185,8 @@ function result(used,duel){played++;show('res');$('res').scrollTop=0;var hasVs=d
   $('rMore').textContent=played>MAXMORE?T('Encore plus de scènes dans l\'appli ›','More scenes in the app ›'):T('Encore une scène ›','One more scene ›');
   $('rApp').textContent=T('J\'ai déjà l\'appli : ouvrir dans Intrus ›','I have the app: open in Intrus ›');$('rApp').href=appLink(used);
   $('rNote').textContent='Intrus · VoidWave Studio';
-  $('rShare').onclick=function(){var url=location.origin+location.pathname+'?s='+encodeURIComponent(ID)+'&t='+used.toFixed(1)+(DAY&&played===1?'&d='+DAY:'')+'&l='+(EN?'en':'fr'),g='';for(var k=0;k<Math.min(miss,5);k++)g+='❌';g+='✅';
-    var txt='🔍 INTRUS · '+(DAY&&played===1?T('Défi n°','Challenge #')+DAY:SC.e[L])+'\n'+g+' '+fmt(used)+T('\nTrouve l\'intrus plus vite que moi, sans rien installer 👇\n','\nSpot the intruder faster than me, nothing to install 👇\n')+url;
+  $('rShare').onclick=function(){var url=location.origin+location.pathname+'?s='+encodeURIComponent(ID)+(K3?'&k=3':'')+'&t='+used.toFixed(1)+(DAY&&played===1?'&d='+DAY:'')+'&l='+(EN?'en':'fr'),g='';for(var k=0;k<Math.min(miss,5);k++)g+='❌';g+='✅';
+    var txt='🔍 INTRUS · '+(DAY&&played===1?T('Défi n°','Challenge #')+DAY:SC.e[L])+'\n'+g+' '+fmt(used)+T((K3?'\nTrouve les 3 intrus':'\nTrouve l\'intrus')+' plus vite que moi, sans rien installer 👇\n',(K3?'\nSpot the 3 intruders':'\nSpot the intruder')+' faster than me, nothing to install 👇\n')+url;
     window.__lastShare=txt;var btn=this;
     function copied(){btn.textContent=T('Lien copié ✓ colle-le à un ami','Link copied ✓ paste it to a friend');}
     function fallback(){try{var ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);copied();}catch(e){window.prompt('',txt);}}
